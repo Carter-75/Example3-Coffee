@@ -10,8 +10,13 @@
         <a href="#" class="nav-link">Origins</a>
         <a href="#" class="nav-link">The Process</a>
         <a href="#" class="nav-link">Membership</a>
+        <span class="nav-cart" role="status">Cart ({{ cartCount() }})</span>
       </div>
     </nav>
+
+    @if (lastAdded()) {
+      <div class="cart-toast" role="status">{{ lastAdded() }} added to your cart</div>
+    }
 
     <!-- Hero Section -->
     <header class="hero-section gs-reveal">
@@ -71,8 +76,8 @@
 
             <div class="roast-footer">
               <span class="roast-price serif">${{roast.price.toFixed(2)}}</span>
-              <button class="roast-add-btn">
-                Add to Cart
+              <button class="roast-add-btn" (click)="addToCart(roast)">
+                {{ addedName() === roast.name ? 'Added to Cart' : 'Add to Cart' }}
               </button>
             </div>
           </div>

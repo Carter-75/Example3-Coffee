@@ -19,6 +19,26 @@ export class HomeComponent implements OnInit, OnDestroy {
   private api = inject(ApiService);
   protected roasts = signal<any[]>([]);
 
+  // Cart feedback (Dec 23, 2026): the Add to Cart button used to be
+  // decorative, with no click handler at all, so a click produced no
+  // visible result. It now records the roast, updates the cart count
+  // in the nav, flips its own label, and shows a toast.
+  protected cartCount = signal(0);
+  protected lastAdded = signal('');
+  protected addedName = signal('');
+  private addedTimer?: ReturnType<typeof setTimeout>;
+
+  addToCart(roast: any) {
+    this.cartCount.update(n => n + 1);
+    this.lastAdded.set(roast.name);
+    this.addedName.set(roast.name);
+    if (this.addedTimer) clearTimeout(this.addedTimer);
+    this.addedTimer = setTimeout(() => {
+      this.lastAdded.set('');
+      this.addedName.set('');
+    }, 2400);
+  }
+
   private container = viewChild<ElementRef<HTMLDivElement>>('scene');
   private scene?: THREE.Scene;
   private camera?: THREE.PerspectiveCamera;
